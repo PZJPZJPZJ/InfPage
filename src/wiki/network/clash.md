@@ -195,7 +195,7 @@ lan-disallowed-ips:
 unified-delay: true
 tcp-concurrent: true
 external-controller: 0.0.0.0:9090
-external-ui: ui # 面板URL路径
+external-ui: ui
 external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip"
 
 geodata-mode: true
@@ -230,7 +230,7 @@ sniffer:
 
 tun:
   enable: true
-  stack: gvisor # gvisor:兼容性最强;mixed:性能较好;system:性能最佳需防火墙放行
+  stack: mips
   dns-hijack:
     - "any:53"
     - "tcp://any:53"
@@ -244,7 +244,7 @@ dns:
   listen: 0.0.0.0:53
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
-  fake-ip-range6: fdfe:dcba:9876::1/64
+  fake-ip-range6: 2001:2::1/64
   fake-ip-filter-mode: rule
   fake-ip-filter:
     - GEOSITE,private,real-ip
@@ -255,6 +255,9 @@ dns:
     - https://223.5.5.5/dns-query
     - https://120.53.53.53/dns-query
   proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://120.53.53.53/dns-query
+  direct-nameserver:
     - https://223.5.5.5/dns-query
     - https://120.53.53.53/dns-query
   nameserver-policy:
@@ -278,19 +281,19 @@ proxy-groups:
   - name: 国际代理
     type: select
     include-all: true
-    exclude-filter: "(?i)订阅|官网|网站"
+    exclude-filter: "(?i)订阅|官网|网站|流量|套餐|重置"
     proxies: [故障转移,DIRECT]
 
-  - name: 人工智能
+  - name: 特殊代理
     type: select
     include-all: true
-    exclude-filter: "(?i)订阅|官网|网站"
+    exclude-filter: "(?i)订阅|官网|网站|流量|套餐|重置"
     proxies: [美国节点,DIRECT]
 
   - name: 国内代理
     type: select
     include-all: true
-    exclude-filter: "(?i)订阅|官网|网站"
+    exclude-filter: "(?i)订阅|官网|网站|流量|套餐|重置"
     proxies: [DIRECT,故障转移]
 
   - name: 故障转移
@@ -344,8 +347,9 @@ proxy-groups:
 rules:
   # Private
   - GEOSITE,private,DIRECT
-  # AI
-  - GEOSITE,category-ai-!cn,人工智能
+  # Special
+  - GEOSITE,category-ai-!cn,特殊代理
+  - GEOSITE,tiktok,特殊代理
   # Microsoft
   - DOMAIN-SUFFIX,rewards.bing.com,DIRECT
   - DOMAIN-SUFFIX,rewardsplatform.microsoft.com,DIRECT

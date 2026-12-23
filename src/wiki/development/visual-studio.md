@@ -146,7 +146,7 @@ services:
     volumes:
       - ./config:/config
     ports:
-      - "8443:8443"
+      - 8443:8443
     restart: unless-stopped
 ```
 ### 接入官方插件市场
