@@ -11,6 +11,7 @@ node_modules
 # Cache and temporary files
 .cache
 .temp
+.tmp
 
 # Deploy files
 docs

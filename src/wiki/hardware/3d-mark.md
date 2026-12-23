@@ -4,9 +4,9 @@ routeMeta:
   itemDesc: 显卡与游戏性能基准测试
   itemIcon: 3dmark.com
 ---
-# 3DMark:显卡跑分工具
+# 3DMark
 ## 下载地址
-- [3DMark官网](https://www.3dmark.com/)
+- [3DMark 官网](https://www.3dmark.com/)
 
 ## 天梯图
 ![秋刀鱼半藏GPU天梯图](https://pic4.zhimg.com/v2-ac8cb944ed46323db0f5ef48b56add03_1440w.webp)
